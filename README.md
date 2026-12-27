@@ -22,4 +22,4 @@ The bugs, left in on purpose:
   the penny (three $1.50 items at 7% owe $0.32, not $0.33). Run `node test.js engine_v0_first_version.js`.
 - `engine.js` + `test.js` - the shipped engine and its 30 checks (`node test.js` = 30/30).
 
-Otis's Garage and every number in `sample.json` are a made-up sample to test against.
+Otis's Garage and every number in `sample.json` are a sample to test against, not a real business; the math is real.
