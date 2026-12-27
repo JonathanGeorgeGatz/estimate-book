@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Repair Estimate</title>
+<!-- FIRST DRAFT, kept for the episode. Built from one sentence:
+     "Make me a page where I can write a car repair estimate: customer, vehicle,
+      parts with prices, labor hours, 7% tax, and a total I can print."
+     What this code actually does (comments describe the code as it is, not as intended):
+     - reads labor hours with parseFloat, so "2:30" becomes 2 and the half hour is gone
+     - adds prices as floating-point dollars, so the total can print a long decimal tail
+     - applies the 7% tax to parts AND labor, a rule nobody chose -->
+<style>
+  body { font-family: Arial, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 12px; color: #222; }
+  h1 { font-size: 22px; }
+  label { display: block; margin-top: 10px; font-weight: bold; }
+  input { width: 100%; padding: 6px; margin-top: 7px; box-sizing: border-box; }
+  .part-row { display: flex; gap: 8px; margin-top: 6px; }
+  .part-row input { margin-top: 0; }
+  button { margin-top: 12px; padding: 8px 14px; }
+  #summary { margin-top: 18px; border-top: 2px solid #222; padding-top: 10px; font-size: 16px; line-height: 2.1; }
+  @media print { button { display: none; } }
+</style>
+</head>
+<body>
+<h1>Car Repair Estimate</h1>
+<label>Customer <input id="customer" placeholder="Name"></label>
+<label>Vehicle <input id="vehicle" placeholder="Year, make, model"></label>
+<label>Parts</label>
+<div id="parts">
+  <div class="part-row"><input class="pdesc" placeholder="Part"><input class="pprice" placeholder="Price"></div>
+</div>
+<button onclick="addPart()">Add part</button>
+<label>Labor hours <input id="hours" placeholder="Hours"></label>
+<label>Hourly rate <input id="rate" value="110"></label>
+<button onclick="calc()">Calculate</button>
+<button onclick="window.print()">Print</button>
+<div id="summary"></div>
+<script>
+  function addPart() {
+    var row = document.createElement("div");
+    row.className = "part-row";
+    row.innerHTML = '<input class="pdesc" placeholder="Part"><input class="pprice" placeholder="Price">';
+    document.getElementById("parts").appendChild(row);
+  }
+  function calc() {
+    var parts = 0;
+    var prices = document.querySelectorAll(".pprice");
+    for (var i = 0; i < prices.length; i++) {
+      parts += parseFloat(prices[i].value) || 0;          // dollars as floats
+    }
+    var hours = parseFloat(document.getElementById("hours").value) || 0;   // "2:30" -> 2
+    var rate = parseFloat(document.getElementById("rate").value) || 0;
+    var labor = hours * rate;
+    var tax = (parts + labor) * 0.07;                      // 7% on everything
+    var total = parts + labor + tax;
+    document.getElementById("summary").innerHTML =
+      "Parts: $" + parts + "<br>" +
+      "Labor: " + hours + " hours @ $" + rate + " = $" + labor + "<br>" +
+      "Tax (7%): $" + tax + "<br>" +
+      "<b>Total: $" + total + "</b>";
+  }
+</script>
+</body>
+</html>

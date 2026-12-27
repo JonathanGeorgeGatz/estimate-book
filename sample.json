@@ -1,0 +1,262 @@
+{
+ "business": "Otis's Garage (fictional sample)",
+ "cfg": {
+  "shopName": "Otis's Garage",
+  "rateCents": 11000,
+  "taxRate": 700,
+  "taxParts": true,
+  "taxLabor": false,
+  "nudgeDays": 7
+ },
+ "estimates": [
+  {
+   "id": "E-1001",
+   "customer": "Marta Reyes",
+   "contact": "marta@example.com",
+   "job": "2014 Civic - oil + front wiper motor",
+   "createdOn": "2026-05-04",
+   "sentOn": "2026-05-04",
+   "approvedOn": "2026-05-05",
+   "lines": [
+    {
+     "kind": "part",
+     "desc": "Wiper motor",
+     "qty": 100,
+     "unitCents": 11895
+    },
+    {
+     "kind": "part",
+     "desc": "Oil + filter",
+     "qty": 100,
+     "unitCents": 4285
+    },
+    {
+     "kind": "labor",
+     "desc": "Wiper motor swap",
+     "minutes": 60
+    },
+    {
+     "kind": "labor",
+     "desc": "Oil change",
+     "minutes": 30
+    }
+   ]
+  },
+  {
+   "id": "E-1002",
+   "customer": "Earl Hendricks",
+   "contact": "earl@example.com",
+   "job": "2009 Suburban - transmission rebuild",
+   "createdOn": "2026-05-05",
+   "sentOn": "2026-05-05",
+   "declinedOn": "2026-05-09",
+   "lines": [
+    {
+     "kind": "part",
+     "desc": "Rebuilt transmission",
+     "qty": 100,
+     "unitCents": 189500
+    },
+    {
+     "kind": "fee",
+     "desc": "Core charge handling",
+     "amountCents": 7500
+    },
+    {
+     "kind": "labor",
+     "desc": "R&R transmission",
+     "minutes": 480
+    }
+   ]
+  },
+  {
+   "id": "E-1003",
+   "customer": "Dana Whitfield",
+   "contact": "dana@example.com",
+   "job": "2016 Odyssey - front brakes",
+   "createdOn": "2026-05-06",
+   "sentOn": "2026-05-06",
+   "lines": [
+    {
+     "kind": "part",
+     "desc": "Brake pads, front set",
+     "qty": 100,
+     "unitCents": 9480
+    },
+    {
+     "kind": "part",
+     "desc": "Rotor",
+     "qty": 200,
+     "unitCents": 9630
+    },
+    {
+     "kind": "labor",
+     "desc": "Front brake job",
+     "minutes": 150
+    }
+   ]
+  },
+  {
+   "id": "E-1004",
+   "customer": "Gideon Park",
+   "contact": "gideon@example.com",
+   "job": "2018 Tucson - AC compressor",
+   "createdOn": "2026-05-07",
+   "sentOn": "2026-05-07",
+   "lines": [
+    {
+     "kind": "part",
+     "desc": "AC compressor",
+     "qty": 100,
+     "unitCents": 48900
+    },
+    {
+     "kind": "part",
+     "desc": "Receiver drier",
+     "qty": 100,
+     "unitCents": 6420
+    },
+    {
+     "kind": "part",
+     "desc": "Refrigerant",
+     "qty": 180,
+     "unitCents": 1950
+    },
+    {
+     "kind": "labor",
+     "desc": "Compressor replace + recharge",
+     "minutes": 210
+    }
+   ]
+  },
+  {
+   "id": "E-1005",
+   "customer": "June Okafor",
+   "contact": "june@example.com",
+   "job": "2012 F-150 - battery + terminals",
+   "createdOn": "2026-05-08",
+   "sentOn": "2026-05-08",
+   "approvedOn": "2026-05-11",
+   "lines": [
+    {
+     "kind": "part",
+     "desc": "Battery, group 65",
+     "qty": 100,
+     "unitCents": 18975
+    },
+    {
+     "kind": "part",
+     "desc": "Terminal set",
+     "qty": 100,
+     "unitCents": 1240
+    },
+    {
+     "kind": "labor",
+     "desc": "Battery + terminal service",
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "id": "E-1006",
+   "customer": "Lucille Fontaine",
+   "contact": "lucille@example.com",
+   "job": "2015 Outback - timing belt + water pump",
+   "createdOn": "2026-05-11",
+   "sentOn": "2026-05-12",
+   "lines": [
+    {
+     "kind": "part",
+     "desc": "Timing kit w/ water pump",
+     "qty": 100,
+     "unitCents": 31485
+    },
+    {
+     "kind": "part",
+     "desc": "Coolant",
+     "qty": 200,
+     "unitCents": 2190
+    },
+    {
+     "kind": "labor",
+     "desc": "Timing belt + pump",
+     "minutes": 270
+    }
+   ]
+  },
+  {
+   "id": "E-1007",
+   "customer": "Ray Beaumont",
+   "contact": "ray@example.com",
+   "job": "2019 Camry - cabin + engine filters",
+   "createdOn": "2026-05-13",
+   "sentOn": "2026-05-13",
+   "approvedOn": "2026-05-14",
+   "lines": [
+    {
+     "kind": "part",
+     "desc": "Engine air filter",
+     "qty": 100,
+     "unitCents": 3240
+    },
+    {
+     "kind": "part",
+     "desc": "Cabin filter",
+     "qty": 100,
+     "unitCents": 2890
+    },
+    {
+     "kind": "labor",
+     "desc": "Filter service",
+     "minutes": 30
+    }
+   ]
+  },
+  {
+   "id": "E-1008",
+   "customer": "Theo Calloway",
+   "contact": "theo@example.com",
+   "job": "2008 Tacoma - muffler patch",
+   "createdOn": "2026-05-14",
+   "sentOn": "2026-05-14",
+   "lines": [
+    {
+     "kind": "part",
+     "desc": "Muffler clamp kit",
+     "qty": 100,
+     "unitCents": 4165
+    },
+    {
+     "kind": "labor",
+     "desc": "Exhaust patch",
+     "minutes": 90
+    },
+    {
+     "kind": "fee",
+     "desc": "Shop supplies",
+     "amountCents": 1200
+    }
+   ]
+  },
+  {
+   "id": "E-1009",
+   "customer": "Priya Shah",
+   "contact": "priya@example.com",
+   "job": "2021 CR-V - 60k service (quote in progress)",
+   "createdOn": "2026-05-15",
+   "lines": [
+    {
+     "kind": "part",
+     "desc": "Spark plug",
+     "qty": 400,
+     "unitCents": 1890
+    },
+    {
+     "kind": "labor",
+     "desc": "60k service",
+     "minutes": 180
+    }
+   ]
+  }
+ ]
+}

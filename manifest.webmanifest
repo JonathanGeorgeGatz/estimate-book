@@ -1,0 +1,28 @@
+{
+ "name": "The Estimate Book",
+ "short_name": "Estimate Book",
+ "description": "Write estimates that show their math - parts, labor and tax to the cent - print a sheet to sign, and see every estimate still waiting on a yes.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#141a24",
+ "theme_color": "#141a24",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

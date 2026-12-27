@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Estimate Book · write estimates that show their math, and see whose answer you're waiting on</title>
+<meta name="claude:search" content="A free estimate maker for small repair shops, garages and trades. Write a repair estimate with parts, labor time and tax done right (whole cents, 2:30 means two and a half hours, tax figured once on the subtotal), print a clean sheet a customer can sign, and keep a board of every estimate that's still out for approval, oldest first, with a quiet-too-long nudge list. Shop-manual paper with gulf-blue and orange accents.">
+<meta name="description" content="Free estimate maker for garages and small shops: parts, labor and tax that add up to the cent, a printable estimate sheet, and a board that shows every estimate still waiting on a yes, oldest first. Works offline, saves on your phone.">
+<meta name="theme-color" content="#f5f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141a24" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estimate Book"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="canonical" href="https://jonathangeorgegatz.github.io/estimate-book/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Jonathan Gatz">
+<meta property="og:title" content="The Estimate Book: estimates that show their math">
+<meta property="og:description" content="Parts, labor and tax that add to the cent, a printable sheet a customer can sign, and a board of every estimate still waiting on a yes. Free, no sign-up, works offline.">
+<meta property="og:url" content="https://jonathangeorgegatz.github.io/estimate-book/">
+<meta property="og:image" content="https://jonathangeorgegatz.github.io/estimate-book/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Estimate Book: a free estimate maker from Jonathan Gatz">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Estimate Book: estimates that show their math">
+<meta name="twitter:description" content="Write the estimate, print the sheet, and see whose answer you're still waiting on. Free.">
+<meta name="twitter:image" content="https://jonathangeorgegatz.github.io/estimate-book/og.png">
+<!-- APP KIT v1: identity = night-bay graphite + gulf-orange accent + estimate-sheet-with-wrench icon. EP60. -->
+<style>
+/* Build It With AI · App Kit v1 (12-20). Shared look for every rebuilt tool.
+   A tool sets only --acc / --acc-ink (+ optional --tint-a/--tint-b) on :root. Light + dark follow the device. */
+:root{color-scheme:light dark;
+ --acc:#ff7a59;--acc-ink:#2a0b18;--tint-a:#5a1630;--tint-b:#3d0e22;
+ --bg:#1f0811;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--field:rgba(0,0,0,.25);--line:rgba(255,255,255,.1);
+ --ink:#fff4f6;--mute:rgba(255,236,241,.62);--ok:#7ee2ae;--warn-bg:rgba(255,160,110,.12);--warn-ink:#ffd2bf;--paper:#fffaf4;--paper2:#ffece3;--paper-ink:#2a0b18;
+ --bar:rgba(25,6,13,.82);--shadow:0 10px 30px rgba(0,0,0,.28);--r:22px;
+ --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",Inter,Roboto,system-ui,sans-serif;
+ --fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",Inter,Roboto,system-ui,sans-serif}
+@media (prefers-color-scheme:light){:root{
+ --bg:#fbf4f5;--card:#ffffff;--card2:rgba(42,11,24,.06);--field:rgba(42,11,24,.04);--line:rgba(42,11,24,.1);
+ --ink:#2a0b18;--mute:rgba(42,11,24,.58);--ok:#16a066;--warn-bg:#fff0e8;--warn-ink:#9a3b14;--bar:rgba(251,244,245,.86);--paper:#fff0ea;--paper2:#ffe2d4;--shadow:0 10px 30px rgba(90,22,48,.12);
+ --tint-a:#ffd9e2;--tint-b:#ffe9ee}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(120% 60% at 85% -10%,var(--tint-a) 0%,transparent 60%),radial-gradient(90% 50% at -10% 10%,var(--tint-b) 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.45 var(--f);overflow-x:clip;letter-spacing:-.006em}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:12px}
+/* header */
+.k-head .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-block:calc(env(safe-area-inset-top,0px) + 14px) 14px;flex-wrap:wrap}
+.k-back{display:inline-flex;align-items:center;gap:2px;font-weight:600;font-size:15px;color:var(--acc);text-decoration:none;min-height:32px}
+.k-title{margin:2px 0 0;font:800 clamp(34px,7vw,52px)/1.02 var(--fd);letter-spacing:-.035em}
+.k-pill{position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--card2);font-weight:600;font-size:15px}
+.k-pill input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+/* segmented control */
+.k-seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card2);border-radius:14px;padding:4px;max-width:420px;margin-bottom:18px}
+.k-seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;background:var(--ink);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.k-seg button{position:relative;z-index:1;height:38px;font-weight:600;font-size:15px;color:var(--mute)}
+.k-seg button[aria-selected=true]{color:var(--bg)}
+/* layout */
+.k-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media(max-width:800px){.k-grid{grid-template-columns:minmax(0,1fr)}}
+.k-col{display:grid;gap:16px}
+.k-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.k-card{box-shadow:none;backdrop-filter:blur(20px)}}
+.k-ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.k-ch h2{margin:0;font:700 19px/1.2 var(--fd);letter-spacing:-.02em}
+.k-hint{font-size:14px;color:var(--mute)}
+.k-banner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:color-mix(in srgb,var(--acc) 14%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:16px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+/* inputs */
+.k-money{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k-field{display:block;background:var(--field);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.k-field>span{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.k-field div{display:flex;align-items:baseline;gap:2px}
+.k-field b{font-weight:700;font-size:24px;color:var(--mute)}
+.k-field input{width:100%;border:0;background:none;font-weight:700;font-size:28px;letter-spacing:-.02em;padding:0;min-height:40px;outline:none}
+.k-field input::placeholder{color:var(--mute);opacity:.45}
+.k-field:focus-within{border-color:var(--acc)}
+.k-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.k-total strong{font:800 40px/1 var(--fd);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.k-input{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--field);padding:0 14px;font-size:16px;width:100%}
+.k-time{height:44px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--field);padding:0 10px;min-width:8.5em}
+/* rows */
+.k-rows{list-style:none;margin:0;padding:0}
+.k-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.k-row:first-child{border-top:0}
+.k-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;color:#2a0b18}
+.k-row.off .k-av{filter:grayscale(1) opacity(.55)}
+.k-row .nm{font-weight:600}.k-row.off .nm{color:var(--mute)}
+.k-sub{font-weight:500;font-size:13px;color:var(--mute);margin-left:4px}
+.k-link{font-size:14px;color:var(--acc);font-weight:600;display:inline-flex;gap:6px;align-items:center;min-height:30px;border-radius:8px}
+.k-quiet{font-size:14px;color:var(--mute);display:inline-flex;min-height:30px;align-items:center}
+.k-expand{grid-column:2/-1;display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;padding-top:4px}
+.k-expand label{display:grid;gap:2px;font-size:12px;color:var(--mute)}
+/* controls */
+.k-sw{width:51px;height:31px;border-radius:999px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line);position:relative;flex:none}
+.k-sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.k-sw[aria-checked=true]{background:var(--ok);box-shadow:none}
+.k-sw[aria-checked=true] i{transform:translateX(20px)}
+.k-chips{display:flex;gap:6px;flex-wrap:wrap}
+.k-chip{height:36px;padding:0 14px;border-radius:999px;background:var(--card2);font-size:14px;font-weight:600;color:var(--mute)}
+.k-chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.k-btn{height:48px;padding:0 20px;border-radius:14px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:16px}
+.k-btn:disabled{opacity:.4;cursor:default}
+.k-ghost{height:44px;padding:0 16px;border-radius:12px;background:var(--card2);font-weight:600;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.k-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card2)}
+.k-step{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);gap:10px}
+.k-step:first-child{border-top:0}
+.k-step .ctl{display:flex;align-items:center;background:var(--card2);border-radius:12px}
+.k-step .ctl button{width:44px;height:40px;font-size:22px;font-weight:600}
+.k-step .ctl span{min-width:3.2em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.k-add{display:grid;gap:10px;padding-top:12px;margin-top:4px;border-top:1px solid var(--line)}
+.k-add .row{display:flex;gap:8px}
+/* states */
+.k-empty{text-align:center;padding:18px 6px 6px}.k-empty .big{font:700 20px/1.25 var(--fd);margin:0 0 4px}.k-empty p{margin:0 0 4px;color:var(--mute)}
+.k-place{border:1.5px dashed var(--line);border-radius:16px;padding:26px 16px;text-align:center;color:var(--mute)}
+.k-info{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.k-info.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.k-info svg{flex:none;margin-top:1px}
+/* paper slips */
+.k-slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.k-slip{background:var(--paper);color:var(--paper-ink);border-radius:14px 14px 4px 4px;padding:14px 14px 20px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+ -webkit-mask:radial-gradient(circle 5px at 50% 100%,#0000 98%,#000) bottom/12px 100% repeat-x;mask:radial-gradient(circle 5px at 50% 100%,#0000 98%,#000) bottom/12px 100% repeat-x}
+@media (prefers-color-scheme:light){.k-slip{box-shadow:0 0 0 1px rgba(42,11,24,.08),0 10px 24px rgba(90,22,48,.12)}}
+.k-slip.alt{background:var(--paper2)}
+.k-slip .r{font-size:12px;font-weight:600;color:#9a5a6c}.k-slip .n{font-weight:700;margin-top:2px}
+.k-slip .a{font:800 30px/1.1 var(--fd);letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.k-slip small{display:block;color:#7a4a5a;font-size:13px}
+/* lists + tables */
+.k-list{list-style:none;margin:0;padding:0}.k-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.k-list li:first-child{border-top:0}
+.k-big{font:800 42px/1.05 var(--fd);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.k-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.k-table th,.k-table td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}.k-table th{font-size:13px;color:var(--mute);font-weight:500}.k-table .rt{text-align:right}
+.k-scroll{overflow-x:auto}
+/* action bar + toast */
+.k-main{padding-bottom:130px}
+.k-bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bar);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.k-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.k-bar .st{font-size:14px;color:var(--mute)}.k-bar .st b{display:block;color:var(--ink);font-size:17px}.k-bar .st b.ok{color:var(--ok)}
+.k-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;box-shadow:0 12px 30px rgba(0,0,0,.35);max-width:92vw;font-weight:600;white-space:nowrap}
+.k-toast button{height:36px;padding:0 14px;border-radius:10px;background:var(--bg);color:var(--ink)}
+.k-foot{font-size:13px;color:var(--mute);margin-top:26px}
+@media(prefers-reduced-motion:no-preference){.k-seg .thumb{transition:transform .32s cubic-bezier(.2,.9,.25,1)}.k-sw i{transition:transform .25s cubic-bezier(.2,.9,.25,1)}.k-sw{transition:background .2s}.k-slip{animation:k-rise .35s cubic-bezier(.2,.9,.25,1) both}@keyframes k-rise{from{opacity:0;transform:translateY(8px)}}.k-toast{animation:k-rise .25s ease-out}}
+@media print{.k-bar,.k-toast,.k-seg,.k-back{display:none!important}body{background:#fff;color:#000}}
+
+:root{--acc:#f07f33;--acc-ink:#271003;--tint-a:#1d2634;--tint-b:#161e2a;--bg:#141a24;--paper:#f5f3ec;--paper2:#ece8dc}
+@media (prefers-color-scheme:light){:root{--ink:#242b33;--mute:rgba(36,43,51,.6);--line:rgba(36,43,51,.13);--card2:rgba(36,43,51,.06);--field:rgba(36,43,51,.04);--bar:rgba(245,243,236,.9);--acc:#b35316;--acc-ink:#fff;--tint-a:#e2e6dd;--tint-b:#ece9de;--bg:#f5f3ec;--paper:#fcfbf6;--paper2:#f0ece1}}
+.eb-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.eb-kpi{border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:10px 12px}
+.eb-kpi small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.eb-kpi b{display:block;font-size:19px;font-variant-numeric:tabular-nums;margin:2px 0 1px}
+.eb-kpi span{display:block;font-size:12px;color:var(--mute)}
+.eb-kpi.wait b{color:var(--acc)}
+@media (max-width:460px){.eb-kpis{grid-template-columns:1fr}.eb-kpi{display:flex;align-items:baseline;gap:8px}.eb-kpi b{margin:0}}
+.eb-row{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:inherit;padding:11px 2px;font:inherit;cursor:pointer}
+.eb-row:first-child{border-top:0}
+.eb-row b{display:block;font-size:15px}
+.eb-row span{display:block;font-size:13px;color:var(--mute)}
+.eb-row small{display:block;font-size:12px;color:var(--mute)}
+.eb-row .r{text-align:right;flex:none}
+.eb-row .r b{font-variant-numeric:tabular-nums}
+.bdg{display:inline-block;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;border-radius:7px;padding:2px 7px;margin-top:3px}
+.bdg.waiting{background:var(--acc);color:var(--acc-ink)}
+.bdg.approved{background:rgba(63,142,88,.18);color:#58a874}
+.bdg.declined{background:rgba(140,60,50,.16);color:#c4685a}
+.bdg.draft{background:var(--card2);color:var(--mute);border:1px solid var(--line)}
+@media (prefers-color-scheme:light){.bdg.approved{color:#2c6e45}.bdg.declined{color:#9c4335}}
+#quiet{margin:0 0 12px}
+.eb-line{display:flex;gap:6px;margin-top:8px}
+.eb-line select{flex:none;width:86px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:inherit;padding:9px 6px;font:inherit;font-size:14px}
+.eb-line input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;background:var(--field);color:inherit;padding:9px 10px;font:inherit;font-size:15px}
+.eb-line input.n{flex:none;width:110px;font-variant-numeric:tabular-nums}
+.eb-line input.sm{width:64px}
+.eb-line .del{flex:none;width:38px;padding:0}
+#preview{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px;font-variant-numeric:tabular-nums}
+#preview .bad,#ferr{color:#c4685a;font-size:13.5px}
+#ferr{margin:10px 2px 0}
+#d-lines,#ps-lines,#ps-tot{width:100%;border-collapse:collapse;font-size:14px}
+#d-lines td,#ps-lines td,#ps-tot td{padding:6px 2px;border-top:1px solid var(--line)}
+#d-lines .r,#ps-lines .r,#ps-tot .r{text-align:right;font-variant-numeric:tabular-nums}
+#d-math{display:block;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0 2px;font-size:13.5px;font-variant-numeric:tabular-nums}
+#nudge{display:flex;gap:8px}
+#nudge button{flex:1;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:inherit;padding:10px 0;font:inherit;font-size:14px;cursor:pointer}
+#nudge button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:transparent;font-weight:700}
+#printsheet{display:none}
+.k-check{display:flex;align-items:center;gap:8px;margin:8px 2px 0;font-size:14.5px}
+.k-check input{width:18px;height:18px;accent-color:var(--acc)}
+@media print{
+ body>*{display:none!important}
+ #printsheet{display:block!important;color:#111;font:14px/1.5 Georgia,serif}
+ #printsheet h2{margin:0 0 2px;font-size:22px}
+ #printsheet .m{color:#444;margin:0 0 14px;font-size:13px}
+ #printsheet table{width:100%;border-collapse:collapse}
+ #printsheet td{padding:7px 2px;border-top:1px solid #bbb}
+ #printsheet .r{text-align:right}
+ #printsheet .tt td{border-top:2px solid #111;font-weight:700;font-size:16px}
+ #printsheet .sig{margin-top:44px;display:flex;gap:40px}
+ #printsheet .sig div{flex:1;border-top:1px solid #111;padding-top:4px;font-size:12px;color:#444}
+}
+</style>
+</head>
+<body>
+<header class="k-head"><div class="wrap">
+ <div><a class="k-back" href="https://jonathangeorgegatz.github.io/tools/"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg>Free tools</a><h1 class="k-title">Estimate Book</h1></div>
+ <span class="k-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg><span>Shows its math</span></span>
+</div></header>
+<main class="wrap k-main">
+ <div class="k-seg" role="tablist" aria-label="Views" id="seg"><span class="thumb"></span>
+  <button data-view="board" role="tab">The board</button><button data-view="new" role="tab">Write one</button><button data-view="setup" role="tab">Setup</button></div>
+
+ <div class="k-banner" id="sample" hidden><span>You're looking at <b>Otis's Garage</b>, a sample week to test against. Poke it, then start fresh.</span><button class="k-ghost" id="mine">Use my shop</button></div>
+
+ <section id="v-board"><div class="k-grid"><div class="k-col">
+  <div class="k-card">
+   <div class="k-ch"><h2>Money waiting on a yes</h2><span class="k-hint" id="bsum"></span></div>
+   <div class="eb-kpis" id="kpis"></div>
+   <p class="k-hint" id="asof" style="margin:0 2px 10px"></p>
+   <div class="k-info warn" id="quiet" hidden><span id="quiettxt"></span></div>
+   <div id="wlist"></div>
+  </div>
+  <div class="k-card" id="detail" hidden>
+   <div class="k-ch"><h2 id="d-title"></h2><button class="k-ghost" id="d-close">Close</button></div>
+   <p class="k-hint" id="d-job" style="margin:0 0 4px"></p>
+   <p class="k-hint" id="d-state" style="margin:0 0 10px;font-weight:700"></p>
+   <table id="d-lines"></table>
+   <span id="d-math"></span>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+    <button class="k-btn" id="d-send">Mark sent today</button>
+    <button class="k-btn" id="d-yes">They said yes</button>
+    <button class="k-ghost" id="d-no">They said no</button>
+    <button class="k-ghost" id="d-edit">Edit</button>
+    <button class="k-ghost" id="d-print">Print the sheet</button>
+   </div>
+  </div>
+  <div class="k-card"><div class="k-ch"><h2>Everything else</h2></div><div id="olist"></div>
+   <p class="k-hint" style="margin:10px 2px 0">Drafts never count as waiting, and a declined estimate leaves the board the day the no lands. Only money that was <b>sent and not answered</b> waits.</p></div>
+ </div></div></section>
+
+ <section id="v-new" hidden><div class="k-grid"><div class="k-col">
+  <div class="k-card"><div class="k-ch"><h2>Write an estimate</h2></div>
+   <div class="k-field"><label>Customer</label><input id="f-cust" placeholder="Who it's for"></div>
+   <div class="k-field"><label>Contact <span class="k-hint">(optional)</span></label><input id="f-contact" placeholder="Phone or email"></div>
+   <div class="k-field"><label>Vehicle or job</label><input id="f-job" placeholder="2016 Odyssey - front brakes"></div>
+   <label style="display:block;margin:14px 2px 0;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)">Lines</label>
+   <div id="lines"></div>
+   <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+    <button class="k-ghost" id="addpart">+ Part</button><button class="k-ghost" id="addlabor">+ Labor</button><button class="k-ghost" id="addfee">+ Fee</button></div>
+   <div id="preview"></div>
+   <p id="ferr" hidden></p>
+   <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+    <button class="k-btn" id="savesend">Save + mark sent</button><button class="k-ghost" id="savedraft">Save as draft</button></div>
+   <p class="k-hint" style="margin:12px 2px 0">Hours read like a clock: <b>2:30</b> is two and a half hours, so is 2.5, so is 150m. A number the book can't read is refused out loud - it never guesses. Money lives in whole cents, and tax is figured once, on the taxable subtotal, the way a register does it.</p>
+  </div>
+ </div></div></section>
+
+ <section id="v-setup" hidden><div class="k-grid">
+  <div class="k-col">
+   <div class="k-card"><div class="k-ch"><h2>Shop rules</h2></div>
+    <div class="k-field"><label>Shop name (prints on the sheet)</label><input id="s-shop"></div>
+    <div class="k-field"><label>Labor rate, dollars an hour</label><input id="s-rate" inputmode="decimal"></div>
+    <div class="k-field"><label>Sales tax, percent</label><input id="s-tax" inputmode="decimal"></div>
+    <label class="k-check"><input type="checkbox" id="s-taxparts"> Tax parts and fees</label>
+    <label class="k-check"><input type="checkbox" id="s-taxlabor"> Tax labor too</label>
+    <p class="k-hint" style="margin:10px 2px 0">Whether labor is taxed differs by state. The sheet prints whichever rule you set, so the customer sees it too.</p></div>
+   <div class="k-card"><div class="k-ch"><h2>Call it quiet after</h2></div>
+    <div id="nudge"><button data-d="3">3 days</button><button data-d="7">7 days</button><button data-d="14">14 days</button></div>
+    <p class="k-hint" style="margin:10px 2px 0">An estimate out longer than this joins the nudge list on the board. Parts prices don't hold forever.</p></div>
+  </div>
+  <div class="k-col">
+   <div class="k-card" id="installcard"><div class="k-ch"><h2>Put it on your phone</h2></div><p class="k-hint" style="margin:0 0 12px" id="installtxt"></p><button class="k-btn" id="install">Add to Home Screen</button></div>
+   <div class="k-card"><div class="k-ch"><h2>Your data</h2></div>
+    <p class="k-hint" style="margin:0 0 12px">Estimates live in this browser. Back them up to a file to move phones.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+     <button class="k-btn" id="backup">Back up to a file</button>
+     <label class="k-ghost" style="cursor:pointer">Restore<input type="file" id="restorefile" accept="application/json" hidden></label>
+     <button class="k-ghost" id="csv">Download CSV</button>
+     <button class="k-ghost" id="erase">Erase all data</button></div></div>
+   <div class="k-card"><div class="k-ch"><h2>How this was built</h2></div>
+    <p class="k-hint" style="margin:0">This whole app came out of five AI prompts on <a href="https://www.youtube.com/@jonathangatz">Jonathan Gatz's YouTube channel</a>. The <a href="build.html">build-along pack</a> has every prompt, what you should see, and the wrong turns - including the first draft that swallowed half an hour of labor.</p></div>
+  </div>
+ </div></section>
+</main>
+<footer class="k-foot wrap"><span>Free, from the <a href="https://jonathangeorgegatz.github.io/tools/">Jonathan Gatz tools page</a> · <a href="build.html">build it yourself</a> · <a href="https://www.youtube.com/@jonathangatz">watch the build</a></span></footer>
+<div id="k-toast" hidden><span></span><button>Undo</button></div>
+
+<div id="printsheet">
+ <h2 id="ps-shop"></h2>
+ <p class="m" id="ps-meta"></p>
+ <table id="ps-lines"></table>
+ <table id="ps-tot" style="margin-top:10px"></table>
+ <div class="sig"><div>Approved by</div><div>Date</div></div>
+</div>
+<script>
+/* Build It With AI · App Kit v1 (12-20). Small helpers every rebuilt tool shares. No network, no dependencies. */
+window.Kit = (function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, "0");
+  const iso = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const today = () => iso(new Date());
+  const dobj = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const addDays = (s, n) => { const d = dobj(s); d.setDate(d.getDate() + n); return iso(d); };
+  const nice = (s) => dobj(s).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const money = (c) => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Saved workspace: one JSON blob per tool, in this browser only.
+  function store(key) {
+    return {
+      load() { try { const t = localStorage.getItem(key); return t ? JSON.parse(t) : null; } catch (e) { return null; } },
+      save(v) { try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch (e) { return false; } },
+      clear() { try { localStorage.removeItem(key); } catch (e) {} }
+    };
+  }
+
+  // Toast with optional Undo (expects #k-toast > span + button).
+  let tT = null, undoFn = null;
+  function toast(msg, onUndo) {
+    const t = $("k-toast"); if (!t) return;
+    t.querySelector("span").textContent = msg;
+    const b = t.querySelector("button"); b.hidden = !onUndo; undoFn = onUndo || null;
+    t.hidden = false; clearTimeout(tT); tT = setTimeout(() => { t.hidden = true; undoFn = null; }, 6000);
+  }
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#k-toast button")) { const f = undoFn; undoFn = null; $("k-toast").hidden = true; if (f) f(); }
+  });
+
+  // Segmented control: <div class="k-seg"><span class="thumb"></span><button data-view="a">…</button>…</div>
+  function seg(el, onChange) {
+    const btns = [...el.querySelectorAll("button[data-view]")], th = el.querySelector(".thumb");
+    th.style.width = "calc((100% - 8px) / " + btns.length + ")";
+    const set = (v) => { btns.forEach((b, i) => { const on = b.dataset.view === v; b.setAttribute("aria-selected", on); if (on) th.style.transform = "translateX(" + i * 100 + "%)"; }); onChange(v); };
+    btns.forEach((b) => b.addEventListener("click", () => set(b.dataset.view)));
+    return set;
+  }
+
+  // Backup to a file / restore from it (moves your data to another phone or browser).
+  function backup(filename, data) {
+    const blob = new Blob([JSON.stringify({ kit: 1, saved: new Date().toISOString(), data }, null, 1)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function restore(file) {
+    return file.text().then((t) => { const j = JSON.parse(t); if (!j || j.kit !== 1 || !j.data) throw new Error("not a backup"); return j.data; });
+  }
+
+  // Install to the home screen.
+  const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const ios = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let deferred = null; const listeners = [];
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; listeners.forEach((f) => f()); });
+  function install() {
+    if (deferred) { deferred.prompt(); return deferred.userChoice.then((c) => { deferred = null; listeners.forEach((f) => f()); return c.outcome; }); }
+    return Promise.resolve(ios() ? "ios" : "manual");
+  }
+  const installState = () => standalone() ? "installed" : deferred ? "prompt" : ios() ? "ios" : "manual";
+  const onInstallChange = (f) => listeners.push(f);
+
+  // Offline: register the tool's own service worker (sw.js beside the page). Skipped on file:// and in sandboxes.
+  function offline() {
+    if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+
+  return { $, pad, iso, today, dobj, addDays, nice, money, esc, store, toast, seg, backup, restore, install, installState, onInstallChange, standalone, ios, offline };
+})();
+
+</script>
+<script>
+/* The Estimate Book engine (Jonathan Gatz, Episode 60). Pure functions: no page, no storage, no clock.
+   Money is integer cents, so nothing drifts. Labor is whole minutes. Dates are real calendar
+   dates kept as "YYYY-MM-DD". A value the engine can't read is refused by name, never guessed. */
+(function (root) {
+  "use strict";
+  const pad = (n) => String(n).padStart(2, "0");
+
+  // A date is real only if it survives a round trip: 2026-02-30 would roll into March, so it is refused.
+  function parseDate(s) {
+    if (typeof s !== "string") return null;
+    const k = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s.trim());
+    if (!k) return null;
+    const y = +k[1], m = +k[2], d = +k[3];
+    const t = new Date(Date.UTC(y, m - 1, d));
+    if (t.getUTCFullYear() !== y || t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d) return null;
+    return y + "-" + pad(m) + "-" + pad(d);
+  }
+  const dayNum = (iso) => { const [y, m, d] = iso.split("-").map(Number); return Date.UTC(y, m - 1, d) / 86400000; };
+  const daysBetween = (a, b) => dayNum(b) - dayNum(a);
+  const weekday = (iso) => ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][new Date(dayNum(iso) * 86400000).getUTCDay()];
+
+  // "287.40" / "$1,200" / "94" -> integer cents. Letters, a third decimal, or a negative
+  // price are refused out loud, never rounded into something polite.
+  function parseMoney(v) {
+    if (typeof v === "number") v = String(v);
+    if (typeof v !== "string") return null;
+    const k = /^\$?\s*(\d{1,7}(?:,\d{3})*)(?:\.(\d{1,2}))?$/.exec(v.trim());
+    if (!k) return null;
+    const whole = Number(k[1].replace(/,/g, ""));
+    const frac = k[2] === undefined ? 0 : Number((k[2] + "0").slice(0, 2));
+    return whole * 100 + frac;
+  }
+  const money = (c) => {
+    const neg = c < 0 ? "-" : ""; c = Math.abs(c);
+    return neg + "$" + Math.trunc(c / 100).toLocaleString("en-US") + "." + pad(c % 100);
+  };
+
+  // Labor time -> whole minutes. "2:30" is two hours thirty. "2.5" or "2.5h" is decimal hours,
+  // kept only when it lands on a whole minute. "90m" is minutes. "1h 15" works too.
+  // parseFloat would read "2:30" as 2 and swallow the half hour; this refuses instead.
+  function parseHours(v) {
+    if (typeof v === "number") v = String(v);
+    if (typeof v !== "string") return null;
+    const s = v.trim().toLowerCase();
+    let k;
+    if ((k = /^(\d{1,2}):([0-5]\d)$/.exec(s))) return +k[1] * 60 + +k[2];
+    if ((k = /^(\d{1,4})\s*m(in(ute)?s?)?$/.exec(s))) { const m = +k[1]; return m >= 1 && m <= 6000 ? m : null; }
+    if ((k = /^(\d{1,2})\s*h(ours?|rs?)?(?:\s+(\d{1,2})(?:\s*m(in(ute)?s?)?)?)?$/.exec(s))) {
+      const m = +k[1] * 60 + (k[3] ? +k[3] : 0); return m >= 1 && m <= 6000 ? m : null;
+    }
+    if ((k = /^(\d{1,2})(?:\.(\d{1,2}))?$/.exec(s))) {
+      const mins = +k[1] * 60 + (k[2] ? (Number("0." + k[2]) * 60) : 0);
+      if (Math.abs(mins - Math.round(mins)) > 1e-9) return null; // 2.33 h is no whole minute: refused
+      const m = Math.round(mins); return m >= 1 && m <= 6000 ? m : null;
+    }
+    return null;
+  }
+  const minutesText = (m) => (m % 60 === 0 ? (m / 60) + " hr" : Math.trunc(m / 60) + ":" + pad(m % 60));
+
+  // Half-up rounding on a positive rational a/b, in integer space.
+  const halfUp = (num, den) => Math.trunc((num + Math.trunc(den / 2)) / den);
+
+  // One line of an estimate. part: qty in hundredths x unit cents. labor: minutes x an hourly
+  // rate in cents. fee: a flat amount. Each line rounds half up, once, to a whole cent.
+  function lineCents(line, rateCents) {
+    if (line.kind === "part") return halfUp(line.qty * line.unitCents, 100);
+    if (line.kind === "labor") return halfUp(line.minutes * (line.rateCents || rateCents), 60);
+    if (line.kind === "fee") return line.amountCents;
+    return null;
+  }
+
+  // Totals for one estimate. Tax is figured ONCE, on the taxable subtotal, half up - the way a
+  // register does it - never per line. taxRate is hundredths of a percent (7% = 700).
+  function totals(est, cfg) {
+    let parts = 0, labor = 0, fees = 0;
+    for (const L of est.lines) {
+      const c = lineCents(L, cfg.rateCents);
+      if (L.kind === "part") parts += c; else if (L.kind === "labor") labor += c; else fees += c;
+    }
+    const taxable = (cfg.taxParts ? parts + fees : 0) + (cfg.taxLabor ? labor : 0);
+    const tax = halfUp(taxable * cfg.taxRate, 10000);
+    return { parts, labor, fees, taxable, tax, total: parts + labor + fees + tax };
+  }
+
+  // What state is this estimate's money in? Only money that was SENT and not yet answered waits.
+  function state(est) {
+    if (est.declinedOn) return "declined";
+    if (est.approvedOn) return "approved";
+    if (est.sentOn) return "waiting";
+    return "draft";
+  }
+
+  // The board: every estimate judged once, the waiting pile oldest first with its age in days,
+  // and the three totals the counter needs. asOf = the newest date anywhere in the data.
+  function board(data, cfg, nudgeDays) {
+    let asOf = null;
+    for (const e of data.estimates) for (const d of [e.createdOn, e.sentOn, e.approvedOn, e.declinedOn])
+      if (d && (!asOf || d > asOf)) asOf = d;
+    const rows = data.estimates.map((e) => {
+      const t = totals(e, cfg), st = state(e);
+      return { e, t, st, days: st === "waiting" ? daysBetween(e.sentOn, asOf) : null };
+    });
+    const waiting = rows.filter((r) => r.st === "waiting").sort((a, b) => b.days - a.days || (a.e.id < b.e.id ? -1 : 1));
+    const sum = (rs) => rs.reduce((s, r) => s + r.t.total, 0);
+    const approvedWeek = rows.filter((r) => r.st === "approved" && daysBetween(r.e.approvedOn, asOf) < 7);
+    const declined30 = rows.filter((r) => r.st === "declined" && daysBetween(r.e.declinedOn, asOf) < 30);
+    const quiet = waiting.filter((r) => r.days >= nudgeDays);
+    return {
+      asOf, rows, waiting, quiet,
+      waitingCents: sum(waiting), waitingCount: waiting.length,
+      oldestDays: waiting.length ? waiting[0].days : 0,
+      approvedWeekCents: sum(approvedWeek), approvedWeekCount: approvedWeek.length,
+      declined30Cents: sum(declined30), declined30Count: declined30.length,
+      quietCents: sum(quiet), quietCount: quiet.length,
+      draftCount: rows.filter((r) => r.st === "draft").length,
+    };
+  }
+
+  // The one-line math a customer can check: parts + labor (+ fees) + tax = total.
+  function mathLine(est, cfg) {
+    const t = totals(est, cfg);
+    const bits = [money(t.parts) + " parts", money(t.labor) + " labor"];
+    if (t.fees) bits.push(money(t.fees) + " fees");
+    bits.push(money(t.tax) + " tax" + (cfg.taxParts && !cfg.taxLabor ? " (parts only)" : ""));
+    return bits.join(" + ") + " = " + money(t.total);
+  }
+
+  const api = { parseDate, parseMoney, parseHours, money, minutesText, weekday, daysBetween, lineCents, totals, state, board, mathLine, halfUp };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.Engine = api;
+})(typeof self !== "undefined" ? self : this);
+
+</script>
+<script>
+/* The Estimate Book (Jonathan Gatz, Episode 60). Page logic only: all money math lives in engine.js. */
+(function () {
+  "use strict";
+  const K = window.Kit, E = window.Engine, $ = K.$;
+  const SAMPLE = {"business":"Otis's Garage (fictional sample)","cfg":{"shopName":"Otis's Garage","rateCents":11000,"taxRate":700,"taxParts":true,"taxLabor":false,"nudgeDays":7},"estimates":[{"id":"E-1001","customer":"Marta Reyes","contact":"marta@example.com","job":"2014 Civic - oil + front wiper motor","createdOn":"2026-05-04","sentOn":"2026-05-04","approvedOn":"2026-05-05","lines":[{"kind":"part","desc":"Wiper motor","qty":100,"unitCents":11895},{"kind":"part","desc":"Oil + filter","qty":100,"unitCents":4285},{"kind":"labor","desc":"Wiper motor swap","minutes":60},{"kind":"labor","desc":"Oil change","minutes":30}]},{"id":"E-1002","customer":"Earl Hendricks","contact":"earl@example.com","job":"2009 Suburban - transmission rebuild","createdOn":"2026-05-05","sentOn":"2026-05-05","declinedOn":"2026-05-09","lines":[{"kind":"part","desc":"Rebuilt transmission","qty":100,"unitCents":189500},{"kind":"fee","desc":"Core charge handling","amountCents":7500},{"kind":"labor","desc":"R&R transmission","minutes":480}]},{"id":"E-1003","customer":"Dana Whitfield","contact":"dana@example.com","job":"2016 Odyssey - front brakes","createdOn":"2026-05-06","sentOn":"2026-05-06","lines":[{"kind":"part","desc":"Brake pads, front set","qty":100,"unitCents":9480},{"kind":"part","desc":"Rotor","qty":200,"unitCents":9630},{"kind":"labor","desc":"Front brake job","minutes":150}]},{"id":"E-1004","customer":"Gideon Park","contact":"gideon@example.com","job":"2018 Tucson - AC compressor","createdOn":"2026-05-07","sentOn":"2026-05-07","lines":[{"kind":"part","desc":"AC compressor","qty":100,"unitCents":48900},{"kind":"part","desc":"Receiver drier","qty":100,"unitCents":6420},{"kind":"part","desc":"Refrigerant","qty":180,"unitCents":1950},{"kind":"labor","desc":"Compressor replace + recharge","minutes":210}]},{"id":"E-1005","customer":"June Okafor","contact":"june@example.com","job":"2012 F-150 - battery + terminals","createdOn":"2026-05-08","sentOn":"2026-05-08","approvedOn":"2026-05-11","lines":[{"kind":"part","desc":"Battery, group 65","qty":100,"unitCents":18975},{"kind":"part","desc":"Terminal set","qty":100,"unitCents":1240},{"kind":"labor","desc":"Battery + terminal service","minutes":45}]},{"id":"E-1006","customer":"Lucille Fontaine","contact":"lucille@example.com","job":"2015 Outback - timing belt + water pump","createdOn":"2026-05-11","sentOn":"2026-05-12","lines":[{"kind":"part","desc":"Timing kit w/ water pump","qty":100,"unitCents":31485},{"kind":"part","desc":"Coolant","qty":200,"unitCents":2190},{"kind":"labor","desc":"Timing belt + pump","minutes":270}]},{"id":"E-1007","customer":"Ray Beaumont","contact":"ray@example.com","job":"2019 Camry - cabin + engine filters","createdOn":"2026-05-13","sentOn":"2026-05-13","approvedOn":"2026-05-14","lines":[{"kind":"part","desc":"Engine air filter","qty":100,"unitCents":3240},{"kind":"part","desc":"Cabin filter","qty":100,"unitCents":2890},{"kind":"labor","desc":"Filter service","minutes":30}]},{"id":"E-1008","customer":"Theo Calloway","contact":"theo@example.com","job":"2008 Tacoma - muffler patch","createdOn":"2026-05-14","sentOn":"2026-05-14","lines":[{"kind":"part","desc":"Muffler clamp kit","qty":100,"unitCents":4165},{"kind":"labor","desc":"Exhaust patch","minutes":90},{"kind":"fee","desc":"Shop supplies","amountCents":1200}]},{"id":"E-1009","customer":"Priya Shah","contact":"priya@example.com","job":"2021 CR-V - 60k service (quote in progress)","createdOn":"2026-05-15","lines":[{"kind":"part","desc":"Spark plug","qty":400,"unitCents":1890},{"kind":"labor","desc":"60k service","minutes":180}]}]};
+  const db = K.store("estimate-book");
+
+  let state = db.load();
+  let usingSample = false;
+  if (!state) { state = JSON.parse(JSON.stringify(SAMPLE)); usingSample = true; }
+  if (!state.cfg) state.cfg = JSON.parse(JSON.stringify(SAMPLE.cfg));
+  let editingId = null;
+
+  const save = () => { if (!usingSample) db.save(state); };
+  const cfg = () => state.cfg;
+  const money = E.money;
+
+  // ---------- board ----------
+  function paintBoard() {
+    const b = E.board(state, cfg(), cfg().nudgeDays);
+    $("kpis").innerHTML = [
+      ["Out for approval", money(b.waitingCents), b.waitingCount + (b.waitingCount === 1 ? " estimate" : " estimates"), "wait"],
+      ["Approved, last 7 days", money(b.approvedWeekCents), b.approvedWeekCount + " said yes", "ok"],
+      ["Declined, last 30 days", money(b.declined30Cents), b.declined30Count + " said no", "no"],
+    ].map(([t, v, s, c]) => '<div class="eb-kpi ' + c + '"><small>' + t + "</small><b>" + v + "</b><span>" + s + "</span></div>").join("");
+    $("asof").textContent = "As of " + K.nice(b.asOf) + " - the newest date in the book, not the clock.";
+    $("quiet").hidden = !b.quietCount;
+    if (b.quietCount) $("quiettxt").innerHTML = "<b>" + b.quietCount + (b.quietCount === 1 ? " estimate has" : " estimates have") +
+      " sat quiet past " + cfg().nudgeDays + " days</b> - " + money(b.quietCents) + " waiting on a word. Oldest first below; a call beats a resend.";
+    $("wlist").innerHTML = b.waiting.length ? b.waiting.map(row).join("") :
+      '<p class="k-hint">Nothing is out for approval. Write one and send it.</p>';
+    const others = b.rows.filter((r) => r.st !== "waiting");
+    $("olist").innerHTML = others.length ? others.map(row).join("") : "";
+    $("bsum").textContent = state.estimates.length + " estimates in the book";
+  }
+  function row(r) {
+    const e = r.e, badge = { waiting: r.days >= cfg().nudgeDays ? "QUIET " + r.days + " DAYS" : "WAITING " + r.days + (r.days === 1 ? " DAY" : " DAYS"),
+      approved: "APPROVED", declined: "DECLINED", draft: "DRAFT" }[r.st];
+    return '<button class="eb-row ' + r.st + '" data-id="' + K.esc(e.id) + '">' +
+      "<div><b>" + K.esc(e.customer) + "</b><span>" + K.esc(e.job) + "</span>" +
+      '<small>' + K.esc(e.id) + (e.sentOn ? " - sent " + K.nice(e.sentOn) : " - started " + K.nice(e.createdOn)) + "</small></div>" +
+      '<div class="r"><b>' + money(r.t.total) + '</b><em class="bdg ' + r.st + '">' + badge + "</em></div></button>";
+  }
+
+  // ---------- detail ----------
+  function openDetail(id) {
+    const e = state.estimates.find((x) => x.id === id); if (!e) return;
+    const t = E.totals(e, cfg()), st = E.state(e);
+    $("d-title").textContent = e.id + " - " + e.customer;
+    $("d-job").textContent = e.job + (e.contact ? " - " + e.contact : "");
+    $("d-lines").innerHTML = e.lines.map((L) => {
+      const c = E.lineCents(L, cfg().rateCents);
+      const qty = L.kind === "part" ? (L.qty === 100 ? "" : (L.qty / 100) + " x ") : L.kind === "labor" ? E.minutesText(L.minutes) + " at " + money(L.rateCents || cfg().rateCents) + "/hr" : "";
+      return "<tr><td>" + K.esc(L.desc) + "</td><td>" + (L.kind === "labor" ? qty : (qty ? qty + money(L.unitCents) : L.kind === "fee" ? "flat" : money(L.unitCents))) + '</td><td class="r">' + money(c) + "</td></tr>";
+    }).join("");
+    $("d-math").textContent = E.mathLine(e, cfg());
+    $("d-state").textContent = st === "waiting" ? "Sent " + K.nice(e.sentOn) + " - no answer yet" :
+      st === "approved" ? "Approved " + K.nice(e.approvedOn) : st === "declined" ? "Declined " + K.nice(e.declinedOn) : "Draft - not sent yet";
+    $("d-send").hidden = st !== "draft"; $("d-yes").hidden = st !== "waiting"; $("d-no").hidden = st !== "waiting";
+    $("d-edit").hidden = st !== "draft";
+    $("detail").dataset.id = id; $("detail").hidden = false; $("detail").scrollIntoView({ block: "nearest" });
+    paintSheet(e, t);
+  }
+  function paintSheet(e, t) {
+    $("ps-shop").textContent = cfg().shopName;
+    $("ps-meta").textContent = e.id + " - " + K.nice(e.createdOn) + " - " + e.customer + " - " + e.job;
+    $("ps-lines").innerHTML = e.lines.map((L) => {
+      const c = E.lineCents(L, cfg().rateCents);
+      const d = L.kind === "labor" ? L.desc + " (" + E.minutesText(L.minutes) + " at " + money(L.rateCents || cfg().rateCents) + "/hr)" :
+        L.kind === "part" && L.qty !== 100 ? L.desc + " (" + (L.qty / 100) + " x " + money(L.unitCents) + ")" : L.desc;
+      return "<tr><td>" + K.esc(d) + '</td><td class="r">' + money(c) + "</td></tr>";
+    }).join("");
+    $("ps-tot").innerHTML = "<tr><td>Parts</td><td class='r'>" + money(t.parts) + "</td></tr>" +
+      (t.fees ? "<tr><td>Fees</td><td class='r'>" + money(t.fees) + "</td></tr>" : "") +
+      "<tr><td>Labor</td><td class='r'>" + money(t.labor) + "</td></tr>" +
+      "<tr><td>Tax (" + (cfg().taxRate / 100) + "%" + (cfg().taxParts && !cfg().taxLabor ? ", parts only" : "") + ")</td><td class='r'>" + money(t.tax) + "</td></tr>" +
+      "<tr class='tt'><td>Total</td><td class='r'>" + money(t.total) + "</td></tr>";
+  }
+
+  // ---------- editor ----------
+  function blankLine(kind) { return { kind, desc: "", qty: "", price: "", hours: "" }; }
+  let draftLines = [blankLine("part"), blankLine("labor")];
+  function paintEditor() {
+    $("lines").innerHTML = draftLines.map((L, i) =>
+      '<div class="eb-line" data-i="' + i + '">' +
+      '<select data-f="kind"><option value="part"' + (L.kind === "part" ? " selected" : "") + '>Part</option><option value="labor"' + (L.kind === "labor" ? " selected" : "") + '>Labor</option><option value="fee"' + (L.kind === "fee" ? " selected" : "") + ">Fee</option></select>" +
+      '<input data-f="desc" placeholder="What it is" value="' + K.esc(L.desc) + '">' +
+      (L.kind === "labor" ?
+        '<input data-f="hours" class="n" placeholder="Hours - 2:30" value="' + K.esc(L.hours) + '">' :
+        '<input data-f="qty" class="n sm" placeholder="Qty" value="' + K.esc(L.qty) + '"><input data-f="price" class="n" placeholder="Price" value="' + K.esc(L.price) + '">') +
+      '<button class="k-ghost del" title="Remove line">x</button></div>').join("");
+    previewTotals();
+  }
+  function readLines(out) {
+    const errs = [];
+    const lines = [];
+    draftLines.forEach((L, i) => {
+      if (!L.desc.trim() && !L.price && !L.hours && !L.qty) return; // empty row ignored
+      const name = L.desc.trim() || "line " + (i + 1);
+      if (L.kind === "labor") {
+        const m = E.parseHours(L.hours);
+        if (m === null) { errs.push('"' + (L.hours || "blank") + '" on ' + name + " isn't a time this book can read. Try 2:30, 2.5 or 90m."); return; }
+        lines.push({ kind: "labor", desc: name, minutes: m });
+      } else {
+        const unit = E.parseMoney(L.price);
+        if (unit === null) { errs.push('"' + (L.price || "blank") + '" on ' + name + " isn't a price this book can read."); return; }
+        let qty = 100;
+        if (String(L.qty).trim() !== "") {
+          const q = /^\d{1,3}(?:\.\d{1,2})?$/.exec(String(L.qty).trim());
+          if (!q) { errs.push('"' + L.qty + '" on ' + name + " isn't a quantity this book can read."); return; }
+          qty = Math.round(parseFloat(L.qty) * 100);
+        }
+        if (L.kind === "fee") lines.push({ kind: "fee", desc: name, amountCents: unit });
+        else lines.push({ kind: "part", desc: name, qty, unitCents: unit });
+      }
+    });
+    out.lines = lines; return errs;
+  }
+  function previewTotals() {
+    const probe = {}; const errs = readLines(probe);
+    if (errs.length) { $("preview").innerHTML = '<span class="bad">' + K.esc(errs[0]) + "</span>"; return; }
+    if (!probe.lines.length) { $("preview").textContent = "Add a part or a labor line and the math shows up here."; return; }
+    $("preview").textContent = E.mathLine(probe, cfg());
+  }
+  function saveEstimate(send) {
+    const cust = $("f-cust").value.trim(), job = $("f-job").value.trim();
+    const probe = {}; const errs = readLines(probe);
+    if (!cust) errs.unshift("A customer name keeps estimates apart.");
+    if (!probe.lines.length) errs.push("An estimate needs at least one line.");
+    if (errs.length) { $("ferr").hidden = false; $("ferr").innerHTML = errs.map(K.esc).join("<br>"); return; }
+    $("ferr").hidden = true;
+    leaveSample();
+    let e;
+    if (editingId) { e = state.estimates.find((x) => x.id === editingId); }
+    else {
+      const n = 1 + state.estimates.reduce((m, x) => Math.max(m, +x.id.split("-")[1] || 0), 1000);
+      e = { id: "E-" + n, createdOn: K.today() }; state.estimates.push(e);
+    }
+    e.customer = cust; e.contact = $("f-contact").value.trim(); e.job = job; e.lines = probe.lines;
+    if (send && !e.sentOn) e.sentOn = K.today();
+    save(); editingId = null;
+    $("f-cust").value = $("f-contact").value = $("f-job").value = "";
+    draftLines = [blankLine("part"), blankLine("labor")]; paintEditor();
+    K.toast(e.id + (send ? " saved and marked sent." : " saved as a draft."));
+    setView("board"); paintBoard(); openDetail(e.id);
+  }
+
+  // ---------- sample / settings ----------
+  function leaveSample() {
+    if (!usingSample) return;
+    usingSample = false; $("sample").hidden = true; db.save(state);
+  }
+  function startFresh() {
+    state = { business: "", cfg: JSON.parse(JSON.stringify(SAMPLE.cfg)), estimates: [] };
+    state.cfg.shopName = "My shop";
+    usingSample = false; db.save(state); paintSettings(); paintBoard(); $("sample").hidden = true;
+    $("detail").hidden = true;
+    K.toast("Fresh book. The sample is gone; your estimates stay on this phone.");
+  }
+  function paintSettings() {
+    $("s-shop").value = cfg().shopName;
+    $("s-rate").value = (cfg().rateCents / 100).toFixed(2);
+    $("s-tax").value = (cfg().taxRate / 100).toString();
+    $("s-taxparts").checked = cfg().taxParts; $("s-taxlabor").checked = cfg().taxLabor;
+    [...document.querySelectorAll("#nudge button")].forEach((b) => b.setAttribute("aria-pressed", +b.dataset.d === cfg().nudgeDays));
+  }
+  function readSettings() {
+    const rate = E.parseMoney($("s-rate").value), tax = /^\d{1,2}(?:\.\d{1,2})?$/.exec($("s-tax").value.trim());
+    if (rate === null) { K.toast("That hourly rate isn't a number the book can read."); paintSettings(); return; }
+    if (!tax) { K.toast("Tax wants a percent like 7 or 8.25."); paintSettings(); return; }
+    cfg().shopName = $("s-shop").value.trim() || "My shop";
+    cfg().rateCents = rate; cfg().taxRate = Math.round(parseFloat($("s-tax").value) * 100);
+    cfg().taxParts = $("s-taxparts").checked; cfg().taxLabor = $("s-taxlabor").checked;
+    leaveSample(); save(); paintBoard(); const d = $("detail"); if (!d.hidden) openDetail(d.dataset.id);
+  }
+
+  // ---------- wiring ----------
+  const setView = K.seg($("seg"), (v) => {
+    ["board", "new", "setup"].forEach((k) => { $("v-" + k).hidden = k !== v; });
+    if (v === "board") paintBoard(); if (v === "setup") paintSettings();
+  });
+
+  document.addEventListener("click", (e) => {
+    const r = e.target.closest(".eb-row"); if (r) { openDetail(r.dataset.id); return; }
+    const del = e.target.closest(".eb-line .del");
+    if (del) { draftLines.splice(+del.closest(".eb-line").dataset.i, 1); if (!draftLines.length) draftLines.push(blankLine("part")); paintEditor(); return; }
+    const nb = e.target.closest("#nudge button");
+    if (nb) { cfg().nudgeDays = +nb.dataset.d; leaveSample(); save(); paintSettings(); paintBoard(); return; }
+  });
+  document.addEventListener("input", (e) => {
+    const line = e.target.closest(".eb-line"); if (!line) return;
+    const L = draftLines[+line.dataset.i]; const f = e.target.dataset.f; if (!f) return;
+    L[f] = e.target.value;
+    if (f === "kind") paintEditor(); else previewTotals();
+  });
+  $("addpart").onclick = () => { draftLines.push(blankLine("part")); paintEditor(); };
+  $("addlabor").onclick = () => { draftLines.push(blankLine("labor")); paintEditor(); };
+  $("addfee").onclick = () => { draftLines.push(blankLine("fee")); paintEditor(); };
+  $("savedraft").onclick = () => saveEstimate(false);
+  $("savesend").onclick = () => saveEstimate(true);
+  $("d-send").onclick = () => act((x) => { x.sentOn = K.today(); });
+  $("d-yes").onclick = () => act((x) => { x.approvedOn = K.today(); });
+  $("d-no").onclick = () => act((x) => { x.declinedOn = K.today(); });
+  $("d-edit").onclick = () => {
+    const x = state.estimates.find((q) => q.id === $("detail").dataset.id); if (!x) return;
+    editingId = x.id; $("f-cust").value = x.customer; $("f-contact").value = x.contact || ""; $("f-job").value = x.job;
+    draftLines = x.lines.map((L) => L.kind === "labor" ? { kind: "labor", desc: L.desc, hours: E.minutesText(L.minutes), qty: "", price: "" } :
+      { kind: L.kind, desc: L.desc, qty: L.kind === "part" && L.qty !== 100 ? String(L.qty / 100) : "", price: ((L.kind === "fee" ? L.amountCents : L.unitCents) / 100).toFixed(2), hours: "" });
+    paintEditor(); setView("new"); $("detail").hidden = true;
+  };
+  $("d-close").onclick = () => { $("detail").hidden = true; };
+  $("d-print").onclick = () => window.print();
+  function act(fn) {
+    const x = state.estimates.find((q) => q.id === $("detail").dataset.id); if (!x) return;
+    leaveSample(); fn(x); save(); paintBoard(); openDetail(x.id);
+  }
+  $("mine").onclick = startFresh;
+  ["s-shop", "s-rate", "s-tax"].forEach((id) => { $(id).addEventListener("change", readSettings); });
+  ["s-taxparts", "s-taxlabor"].forEach((id) => { $(id).addEventListener("change", readSettings); });
+  $("backup").onclick = () => K.backup("estimate-book-backup.json", state);
+  $("restorefile").addEventListener("change", (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    K.restore(f).then((d) => { state = d; usingSample = false; db.save(state); paintBoard(); paintSettings(); K.toast("Backup restored."); })
+      .catch(() => K.toast("That file isn't an Estimate Book backup."));
+  });
+  let eraseArmed = false;
+  $("erase").onclick = () => {
+    if (!eraseArmed) { eraseArmed = true; $("erase").textContent = "Tap again to erase everything"; setTimeout(() => { eraseArmed = false; $("erase").textContent = "Erase all data"; }, 4000); return; }
+    db.clear(); state = JSON.parse(JSON.stringify(SAMPLE)); usingSample = true; eraseArmed = false;
+    $("erase").textContent = "Erase all data"; $("sample").hidden = false; paintBoard(); paintSettings(); K.toast("Erased. Back to the sample.");
+  };
+  $("csv").onclick = () => {
+    const head = "id,customer,job,state,created,sent,answered,total\n";
+    const rows = state.estimates.map((x) => { const t = E.totals(x, cfg());
+      return [x.id, x.customer, x.job, E.state(x), x.createdOn, x.sentOn || "", x.approvedOn || x.declinedOn || "", (t.total / 100).toFixed(2)]
+        .map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(","); }).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([head + rows], { type: "text/csv" })); a.download = "estimate-book.csv";
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
+
+  // install card
+  function paintInstall() {
+    const s = K.installState();
+    $("installcard").hidden = s === "installed";
+    $("installtxt").textContent = s === "ios" ? "In Safari: Share, then Add to Home Screen. Two taps, then it opens like an app." :
+      "Open it from your home screen like an app. It works with no signal.";
+    $("install").hidden = s === "ios";
+  }
+  $("install").onclick = () => K.install().then(paintInstall);
+  K.onInstallChange(paintInstall);
+  K.offline();
+
+  // first paint
+  $("sample").hidden = !usingSample;
+  setView("board"); paintEditor(); paintInstall();
+})();
+
+</script>
+<script data-goatcounter="https://classagatz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
